@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEFR English Level Placement Test</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #eef3f9;
+      --text: #162032;
+      --muted: #526077;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #dbeafe;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --warning: #b45309;
+      --warning-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --border: #dbe3ef;
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(22, 32, 50, 0.08), 0 4px 10px -6px rgba(22, 32, 50, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    header.hero .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    header.hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+      line-height: 1.2;
+    }
+
+    header.hero p {
+      margin: 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.98rem;
+      max-width: 740px;
+    }
+
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .meta-chip strong {
+      display: block;
+      font-size: 1.05rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .sticky-progress {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(22, 32, 50, 0.07);
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .question-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      background: #fcfdff;
+    }
+
+    .question-box.unanswered {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+    }
+
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .level-tag {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .stimulus-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 10px 0 12px;
+      font-size: 0.96rem;
+    }
+
+    .audio-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      font-size: 0.86rem;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .transcript-panel {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .transcript-panel.show {
+      display: block;
+    }
+
+    .q-prompt {
+      font-weight: 600;
+      margin: 8px 0 10px;
+      font-size: 1rem;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-size: 0.95rem;
+    }
+
+    .option-label:hover {
+      border-color: var(--primary);
+      background: #f8faff;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+    }
+
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .validation-msg {
+      color: var(--danger);
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    /* Results View */
+    #results-section {
+      display: none;
+    }
+
+    .level-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(135deg, #eff6ff 0%, #e0f2fe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .cefr-badge {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 20px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .cefr-badge span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .skill-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .skill-card h4 {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .skill-card .score-line {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .skill-card .est-level {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .explanation-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .explanation-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .descriptor-list {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .descriptor-list li {
+      margin-bottom: 6px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+
+    .review-item.correct {
+      border-left: 4px solid var(--success);
+      background: #f0fdf4;
+    }
+
+    .review-item.incorrect {
+      border-left: 4px solid var(--danger);
+      background: #fef2f2;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .status-pill.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-pill.no {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .student-info-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    @media print {
+      .sticky-progress, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Council of Europe • CEFR Placement Diagnostic (A1–C2)</div>
+      <h1>English Assessment Level Test</h1>
+      <p>
+        Evaluate your current English proficiency across <strong>Listening</strong>, <strong>Reading</strong>,
+        <strong>Grammar</strong>, and <strong>Vocabulary</strong>. At completion, the platform calculates your
+        CEFR level and provides a detailed explanation of what you can do based on the CEFR Assessment Grid.
+      </p>
+      <div class="meta-strip">
+        <div class="meta-chip"><strong>23 Questions</strong>Total Diagnostic Items</div>
+        <div class="meta-chip"><strong>5 Listening</strong>Audio + Script Support</div>
+        <div class="meta-chip"><strong>6 Reading</strong>A1 to C2 Passages</div>
+        <div class="meta-chip"><strong>12 Grammar &amp; Vocab</strong>6 Grammar + 6 Vocabulary</div>
+      </div>
+    </header>
+
+    <div class="sticky-progress no-print">
+      <div class="progress-top">
+        <span id="progress-text">Answered: 0 / 23 questions</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-bar"></div>
+      </div>
+    </div>
+
+    <section class="card no-print" id="student-card">
+      <h2 style="margin: 0 0 4px; font-size: 1.15rem;">Student Details (Optional)</h2>
+      <p style="margin: 0 0 8px; color: var(--muted); font-size: 0.9rem;">
+        Add a name or label to include on your level report and printable summary.
+      </p>
+      <div class="student-info-row">
+        <div class="field-group">
+          <label for="student-name">Student Name</label>
+          <input type="text" id="student-name" placeholder="e.g., Rina Kusuma" />
+        </div>
+        <div class="field-group">
+          <label for="test-date">Assessment Date</label>
+          <input type="date" id="test-date" />
+        </div>
+      </div>
+    </section>
+
+    <form id="test-form" class="no-print">
+      <div id="sections-container"></div>
+
+      <div class="card">
+        <div class="actions-bar">
+          <div>
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              Calculate My English Level
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-btn" style="margin-left: 8px; padding: 10px 14px;">
+              Clear Answers
+            </button>
+          </div>
+          <div class="validation-msg" id="validation-msg"></div>
+        </div>
+      </div>
+    </form>
+
+    <section id="results-section"></section>
+  </div>
+
+  <script>
+    const CEFR_LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"];
+
+    const CEFR_PROFILES = {
+      A1: {
+        title: "A1 — Breakthrough / Beginner",
+        summary:
+          "You are at the foundational beginner stage. You can recognize high-frequency words, basic personal details, and simple everyday phrases when spoken slowly and clearly or presented in short notices.",
+        listening: "Recognises familiar words and very basic phrases concerning self, family, and immediate concrete surroundings when speech is slow and clear.",
+        reading: "Understands familiar names, words, and very simple sentences on notices, posters, or catalogues.",
+        speakingWriting: "Can interact simply when others speak slowly and help formulate ideas; can use simple phrases/sentences about where you live and people you know, or write a short simple postcard.",
+        nextSteps:
+          "Focus on high-frequency daily vocabulary, present simple/basic routines, slow clear audio practice, and short personal sentences."
+      },
+      A2: {
+        title: "A2 — Waystage / Elementary",
+        summary:
+          "You have a working elementary grasp of everyday English. You can catch key information in short clear messages, find predictable details in simple texts, and handle routine personal topics.",
+        listening: "Understands phrases and high-frequency vocabulary on immediate personal topics (family, shopping, local area, work) and catches main points in short clear messages/announcements.",
+        reading: "Reads very short simple texts, locates predictable details in everyday materials (menus, timetables, ads), and understands short simple personal letters.",
+        speakingWriting: "Communicates in simple routine exchanges on familiar topics; describes family, living conditions, education, and work in simple connected sentences or short notes.",
+        nextSteps:
+          "Expand everyday collocations, past and future time expressions, and short paragraph connectors (because, so, when, before)."
+      },
+      B1: {
+        title: "B1 — Threshold / Intermediate",
+        summary:
+          "You are an independent intermediate user. You can follow the main points of clear standard speech on familiar topics, understand everyday/job-related texts, and explain reasons, feelings, and plans.",
+        listening: "Understands main points of clear standard speech on familiar work, school, and leisure matters, including slower/clearer programmes on personal or current topics.",
+        reading: "Understands texts in high-frequency everyday or job-related language, plus descriptions of events, feelings, and wishes in personal letters.",
+        speakingWriting: "Handles most travel/everyday situations unprepared; connects phrases to describe experiences, hopes, and ambitions, give brief reasons for opinions, and narrate stories.",
+        nextSteps:
+          "Build fluency with narrative tenses, conditionals, phrasal verbs, and structured opinion paragraphs with clear supporting reasons."
+      },
+      B2: {
+        title: "B2 — Vantage / Upper-Intermediate",
+        summary:
+          "You communicate effectively and independently across a wide range of subjects. You can follow extended arguments on familiar topics, read articles expressing viewpoints, and weigh advantages and disadvantages.",
+        listening: "Understands extended speech and lectures and follows complex lines of argument on reasonably familiar topics, plus most TV news, current affairs, and standard-dialect films.",
+        reading: "Reads articles and reports on contemporary problems where writers adopt distinct attitudes or viewpoints, as well as contemporary literary prose.",
+        speakingWriting: "Interacts with fluency and spontaneity with native speakers; sustains views in discussions, explains pros and cons on topical issues, and writes clear detailed essays or reports.",
+        nextSteps:
+          "Refine precision in register, hedging/modality, complex clauses, and cohesive argumentative structure across essays and discussions."
+      },
+      C1: {
+        title: "C1 — Effective Operational Proficiency / Advanced",
+        summary:
+          "You have an advanced, flexible command of English. You can follow implicit relationships in extended speech, analyze complex factual or literary texts, and articulate nuanced viewpoints clearly.",
+        listening: "Understands extended speech even when structure is loose and relationships are implied rather than explicit; follows TV programmes and films without much effort.",
+        reading: "Understands long, complex factual and literary texts with awareness of stylistic distinctions, plus specialized articles and longer technical instructions outside your field.",
+        speakingWriting: "Expresses ideas fluently and spontaneously without obvious searching for words; uses language flexibly socially/professionally and writes detailed, well-structured analyses integrating sub-themes.",
+        nextSteps:
+          "Focus on subtle rhetorical nuance, academic/professional style adaptation, and idiomatic precision in spontaneous speech and complex writing."
+      },
+      C2: {
+        title: "C2 — Mastery",
+        summary:
+          "You demonstrate near-native mastery of English. You can understand virtually any spoken or written input—including abstract, complex, or idiomatic language—and express subtle shades of meaning effortlessly.",
+        listening: "Has no difficulty understanding any spoken language (live or broadcast) at fast native speed once familiarized with the accent.",
+        reading: "Reads with ease virtually all forms of written language, including abstract, structurally or linguistically complex texts, manuals, specialized articles, and literary works.",
+        speakingWriting: "Participates effortlessly in any conversation with strong command of idioms and colloquialisms, conveys fine shades of meaning, smooths over difficulties seamlessly, and writes clear, logically persuasive texts, reviews, and complex reports.",
+        nextSteps:
+          "Maintain sharpness through specialized domain reading, stylistic experimentation, and nuanced cross-cultural communication."
+      }
+    };
+
+    const SECTIONS = [
+      {
+        id: "listening",
+        title: "Part 1: Listening Comprehension (5 Questions)",
+        subtitle: "Click 'Play Audio' to hear each clip, or toggle 'Show Script' if audio is unavailable."
+      },
+      {
+        id: "reading",
+        title: "Part 2: Reading Comprehension (6 Questions)",
+        subtitle: "Read each short passage or notice carefully and choose the best answer."
+      },
+      {
+        id: "grammar",
+        title: "Part 3: Grammar (6 Questions)",
+        subtitle: "Select the grammatically accurate option that fits the context and structure."
+      },
+      {
+        id: "vocabulary",
+        title: "Part 4: Vocabulary (6 Questions)",
+        subtitle: "Choose the word or phrase that best completes the meaning in context."
+      }
+    ];
+
+    const QUESTIONS = [
+      // 5 LISTENING QUESTIONS
+      {
+        id: "L1",
+        section: "listening",
+        level: "A1",
+        rate: 0.85,
+        script: "Hello, my name is Tariq. I live in a small house with my mother and my younger brother. My brother is eight years old and likes football.",
+        prompt: "Who lives in the small house with Tariq?",
+        options: [
+          "His mother and his eight-year-old brother",
+          "His father and his older sister",
+          "His two cousins and his grandmother",
+          "He lives alone in an apartment"
+        ],
+        answer: 0,
+        explanation: "A1 listening focuses on recognizing simple, clear statements about family and living surroundings."
+      },
+      {
+        id: "L2",
+        section: "listening",
+        level: "A2",
+        rate: 0.92,
+        script: "Attention passengers: the 10:15 bus to Central Market has been moved from Platform 2 to Platform 5 due to road repairs. It will depart on time.",
+        prompt: "What has changed for passengers taking the 10:15 bus?",
+        options: [
+          "The departure platform changed from 2 to 5",
+          "The bus is delayed by forty-five minutes",
+          "The destination changed to the airport",
+          "The service is cancelled until tomorrow"
+        ],
+        answer: 0,
+        explanation: "A2 listening involves catching key practical details in short, clear everyday announcements."
+      },
+      {
+        id: "L3",
+        section: "listening",
+        level: "B1",
+        rate: 1.0,
+        script: "I initially signed up for the evening pottery class just to unwind after work, since I stare at spreadsheets all day. After a few weeks, though, I realized how much I enjoyed shaping clay and decided to sign up for the intermediate studio term next month.",
+        prompt: "Why did the speaker first join the pottery class, and how did their plan change?",
+        options: [
+          "To relax after office work; they later decided to continue to the next level",
+          "To earn a design degree; they quit after the first week",
+          "To meet new coworkers; they switched to a cooking course",
+          "To sell bowls online; they stopped going because it was too tiring"
+        ],
+        answer: 0,
+        explanation: "B1 listening covers main points, feelings, and intentions in clear speech on familiar personal topics."
+      },
+      {
+        id: "L4",
+        section: "listening",
+        level: "B2",
+        rate: 1.05,
+        script: "While city bike lanes clearly cut short-trip emissions and ease congestion, expanding them overnight without redesigning bus stops or delivery zones can create bottlenecks. Sustainable urban planning works best when cycling infrastructure is integrated with public transit and commercial loading hours.",
+        prompt: "What point does the speaker make about expanding city bike lanes?",
+        options: [
+          "They work best when coordinated with public transit and delivery schedules",
+          "They fail to reduce traffic or emissions in any city",
+          "They should replace all buses and delivery vehicles immediately",
+          "They are only effective in small rural towns"
+        ],
+        answer: 0,
+        explanation: "B2 listening involves following a structured argument weighing benefits and practical trade-offs."
+      },
+      {
+        id: "L5",
+        section: "listening",
+        level: "C1/C2",
+        rate: 1.12,
+        script: "The keynote speaker praised the company's 'bold pivot to agility' right after announcing the third restructuring in eighteen months—a phrase that sounded less like a strategic breakthrough and more like a polite euphemism for downsizing without admitting instability.",
+        prompt: "How does the speaker interpret the phrase 'bold pivot to agility'?",
+        options: [
+          "As diplomatic phrasing masking repeated restructuring and job cuts",
+          "As literal proof that the company has no financial challenges",
+          "As a technical term from software engineering",
+          "As an enthusiastic endorsement of a brand-new product line"
+        ],
+        answer: 0,
+        explanation: "C1/C2 listening requires detecting implied meaning, irony, and nuanced word choice even when not stated bluntly."
+      },
+
+      // 6 READING QUESTIONS
+      {
+        id: "R1",
+        section: "reading",
+        level: "A1",
+        passage: "MUSEUM NOTICE: Tickets are $5 for adults and $2 for children under 12. Open Tuesday to Sunday, 9:00 AM – 4:00 PM. Closed Mondays.",
+        prompt: "When is the museum closed?",
+        options: [
+          "On Mondays",
+          "On Saturdays",
+          "In the morning",
+          "During school holidays"
+        ],
+        answer: 0,
+        explanation: "A1 reading involves understanding simple words and basic facts on public notices."
+      },
+      {
+        id: "R2",
+        section: "reading",
+        level: "A2",
+        passage: "Hi Liam, I'm picking up groceries on my way home. We already have milk and rice, so could you please check if we need eggs and bread? Text me before 6 PM. – Nora",
+        prompt: "What does Nora ask Liam to do?",
+        options: [
+          "Check if they need eggs and bread and text her before 6 PM",
+          "Buy milk and rice at the supermarket",
+          "Cook dinner before 6 PM",
+          "Meet her at the grocery store at 5 PM"
+        ],
+        answer: 0,
+        explanation: "A2 reading covers finding specific everyday information in short personal messages."
+      },
+      {
+        id: "R3",
+        section: "reading",
+        level: "B1",
+        passage: "Dear Sam, Moving to a new city felt overwhelming during my first month, especially when I didn't know anyone. Joining a weekend hiking group changed everything—I've made close friends and finally feel at home here, though I still miss my family's Sunday dinners.",
+        prompt: "How does the writer feel now compared with their first month?",
+        options: [
+          "More settled with new friends, though still missing family meals",
+          "Completely unhappy and planning to move back immediately",
+          "Indifferent to the city and uninterested in meeting people",
+          "No longer missing their family at all"
+        ],
+        answer: 0,
+        explanation: "B1 reading focuses on understanding feelings, experiences, and wishes in personal correspondence."
+      },
+      {
+        id: "R4",
+        section: "reading",
+        level: "B2",
+        passage: "Subscription fatigue has made consumers more selective: many are willing to pay for a service that offers genuine depth and ad-free focus, yet quick to cancel platforms that raise prices while diluting original content.",
+        prompt: "According to the passage, what makes consumers cancel a subscription service?",
+        options: [
+          "Higher prices combined with weaker content quality",
+          "Offering an ad-free experience",
+          "Having too few subscribers worldwide",
+          "Providing deep, specialized material"
+        ],
+        answer: 0,
+        explanation: "B2 reading includes identifying specific attitudes, causes, and viewpoints in contemporary articles."
+      },
+      {
+        id: "R5",
+        section: "reading",
+        level: "C1",
+        passage: "While archival records celebrate the bridge as a feat of engineering daring, local diaries from the 1890s tell a quieter story—one of displaced riverfront workshops and protracted disputes over compensation that official histories neatly glossed over.",
+        prompt: "What contrast does the passage draw between archival records and local diaries?",
+        options: [
+          "Official records highlight engineering triumph, whereas diaries reveal overlooked human and legal friction",
+          "Local diaries prove the bridge was never built",
+          "Archival records focus mainly on personal family recipes",
+          "Both sources present identical accounts without any tension"
+        ],
+        answer: 0,
+        explanation: "C1 reading involves recognizing implicit contrast, rhetorical framing, and layered viewpoints in complex texts."
+      },
+      {
+        id: "R6",
+        section: "reading",
+        level: "C2",
+        passage: "Precision in prose is rarely achieved by ornament alone; more often, it emerges from disciplined subtraction—stripping away redundant modifiers until every remaining clause carries unmistakable weight.",
+        prompt: "Which statement best captures the passage's argument?",
+        options: [
+          "Removing excess wording strengthens clarity and impact more reliably than adding decoration",
+          "Adding extra adjectives is the fastest way to sound eloquent",
+          "Short sentences cannot express serious ideas",
+          "Editing should focus only on spelling rather than structure"
+        ],
+        answer: 0,
+        explanation: "C2 reading reflects grasping abstract, finely crafted prose and its core conceptual claim."
+      },
+
+      // 6 GRAMMAR QUESTIONS
+      {
+        id: "G1",
+        section: "grammar",
+        level: "A1",
+        prompt: "_____ your sister like coffee or tea?",
+        options: ["Does", "Do", "Is", "Are"],
+        answer: 0,
+        explanation: "Third-person singular ('your sister') in simple present questions uses 'Does' + base verb."
+      },
+      {
+        id: "G2",
+        section: "grammar",
+        level: "A2",
+        prompt: "We _____ to the night market last Friday and bought fruit.",
+        options: ["went", "go", "going", "have gone"],
+        answer: 0,
+        explanation: "A completed past action with a specific past time ('last Friday') uses the simple past ('went')."
+      },
+      {
+        id: "G3",
+        section: "grammar",
+        level: "B1",
+        prompt: "If it _____ tomorrow morning, we will reschedule the outdoor picnic.",
+        options: ["rains", "rained", "will rain", "is raining"],
+        answer: 0,
+        explanation: "First conditional sentences use the present simple ('rains') in the if-clause for real future possibilities."
+      },
+      {
+        id: "G4",
+        section: "grammar",
+        level: "B2",
+        prompt: "By the time the train arrived at the station, we _____ for over forty minutes.",
+        options: ["had been waiting", "wait", "have waited", "are waiting"],
+        answer: 0,
+        explanation: "Past perfect continuous ('had been waiting') expresses an ongoing action continuing up to another past event."
+      },
+      {
+        id: "G5",
+        section: "grammar",
+        level: "C1",
+        prompt: "Not only _____ the deadline, but she also delivered a thorough risk analysis ahead of schedule.",
+        options: ["did she meet", "she met", "met she", "she did meet"],
+        answer: 0,
+        explanation: "Negative adverbial inversion ('Not only...') at the start of a clause requires auxiliary inversion ('did she meet')."
+      },
+      {
+        id: "G6",
+        section: "grammar",
+        level: "C2",
+        prompt: "Had the board _____ the warnings earlier, the costly recall might have been averted.",
+        options: ["heeded", "heed", "heeding", "to heed"],
+        answer: 0,
+        explanation: "Inverted third conditional ('Had + subject + past participle') expresses a counterfactual past condition."
+      },
+
+      // 6 VOCABULARY QUESTIONS
+      {
+        id: "V1",
+        section: "vocabulary",
+        level: "A1",
+        prompt: "I am very _____. Can I drink a glass of water, please?",
+        options: ["thirsty", "hungry", "angry", "sleepy"],
+        answer: 0,
+        explanation: "'Thirsty' means needing or wanting to drink."
+      },
+      {
+        id: "V2",
+        section: "vocabulary",
+        level: "A2",
+        prompt: "Please check the train _____ to see when the next express leaves.",
+        options: ["timetable", "receipt", "suitcase", "pillow"],
+        answer: 0,
+        explanation: "A 'timetable' (or schedule) shows arrival and departure times."
+      },
+      {
+        id: "V3",
+        section: "vocabulary",
+        level: "B1",
+        prompt: "Working part-time during university helped him become more _____ with his money.",
+        options: ["independent", "fragile", "awkward", "reluctant"],
+        answer: 0,
+        explanation: "'Independent' here means self-reliant and able to manage on one's own."
+      },
+      {
+        id: "V4",
+        section: "vocabulary",
+        level: "B2",
+        prompt: "The new policy aims to _____ waste by encouraging refillable containers.",
+        options: ["minimize", "exaggerate", "postpone", "imitate"],
+        answer: 0,
+        explanation: "'Minimize' means to reduce something—such as waste—to the smallest possible amount or degree."
+      },
+      {
+        id: "V5",
+        section: "vocabulary",
+        level: "C1",
+        prompt: "Her explanation was so _____ that even first-year students grasped the complex model immediately.",
+        options: ["lucid", "ambiguous", "cursory", "tenuous"],
+        answer: 0,
+        explanation: "'Lucid' means expressed clearly and easy to understand."
+      },
+      {
+        id: "V6",
+        section: "vocabulary",
+        level: "C2",
+        prompt: "Rather than resolving the dispute, the vague memo merely _____ tensions between the two departments.",
+        options: ["exacerbated", "alleviated", "corroborated", "mitigated"],
+        answer: 0,
+        explanation: "'Exacerbated' means made a problem, bad situation, or negative feeling worse."
+      }
+    ];
+
+    const sectionsContainer = document.getElementById("sections-container");
+    const testForm = document.getElementById("test-form");
+    const resultsSection = document.getElementById("results-section");
+    const progressText = document.getElementById("progress-text");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressBar = document.getElementById("progress-bar");
+    const validationMsg = document.getElementById("validation-msg");
+
+    document.getElementById("test-date").valueAsDate = new Date();
+
+    function renderQuestions() {
+      sectionsContainer.innerHTML = "";
+
+      SECTIONS.forEach((sec) => {
+        const card = document.createElement("section");
+        card.className = "card";
+        card.id = `section-${sec.id}`;
+
+        const header = document.createElement("div");
+        header.className = "section-header";
+        header.innerHTML = `<h2>${sec.title}</h2><span class="section-sub">${sec.subtitle}</span>`;
+        card.appendChild(header);
+
+        const secQuestions = QUESTIONS.filter((q) => q.section === sec.id);
+
+        secQuestions.forEach((q, idx) => {
+          const box = document.createElement("div");
+          box.className = "question-box";
+          box.id = `box-${q.id}`;
+          box.dataset.qid = q.id;
+
+          let mediaHtml = "";
+          if (q.section === "listening") {
+            mediaHtml = `
+              <div class="audio-controls">
+                <button type="button" class="btn btn-secondary play-audio-btn" data-qid="${q.id}">
+                  ▶ Play Audio
+                </button>
+                <button type="button" class="btn btn-secondary toggle-script-btn" data-qid="${q.id}">
+                  Show Script
+                </button>
+                <span class="audio-status" id="audio-status-${q.id}" style="font-size: 0.84rem; color: var(--muted);"></span>
+              </div>
+              <div class="transcript-panel" id="script-${q.id}">
+                <strong>Audio Script (${q.level}):</strong> "${q.script}"
+              </div>
+            `;
+          } else if (q.passage) {
+            mediaHtml = `<div class="stimulus-box">${q.passage}</div>`;
+          }
+
+          const optionsHtml = q.options
+            .map(
+              (opt, optIdx) => `
+              <label class="option-label">
+                <input type="radio" name="${q.id}" value="${optIdx}" />
+                <span>${opt}</span>
+              </label>
+            `
+            )
+            .join("");
+
+          box.innerHTML = `
+            <div class="q-meta">
+              <span class="q-num">Question ${idx + 1} (${q.id})</span>
+              <span class="level-tag">CEFR Target: ${q.level}</span>
+            </div>
+            ${mediaHtml}
+            <div class="q-prompt">${q.prompt}</div>
+            <div class="options-list">${optionsHtml}</div>
+          `;
+
+          card.appendChild(box);
+        });
+
+        sectionsContainer.appendChild(card);
+      });
+
+      attachListeners();
+      updateProgress();
+    }
+
+    function speakText(text, rate, statusEl) {
+      if (!("speechSynthesis" in window)) {
+        statusEl.textContent = "Speech synthesis not supported in this browser; use 'Show Script'.";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.rate = rate || 1.0;
+      statusEl.textContent = "Playing audio...";
+      utterance.onend = () => {
+        statusEl.textContent = "Finished playing.";
+      };
+      utterance.onerror = () => {
+        statusEl.textContent = "Audio playback unavailable; click 'Show Script'.";
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function attachListeners() {
+      document.querySelectorAll('input[type="radio"]').forEach((input) => {
+        input.addEventListener("change", () => {
+          const box = document.getElementById(`box-${input.name}`);
+          if (box) box.classList.remove("unanswered");
+          validationMsg.textContent = "";
+          updateProgress();
+        });
+      });
+
+      document.querySelectorAll(".play-audio-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const q = QUESTIONS.find((item) => item.id === btn.dataset.qid);
+          const statusEl = document.getElementById(`audio-status-${q.id}`);
+          if (q) speakText(q.script, q.rate, statusEl);
+        });
+      });
+
+      document.querySelectorAll(".toggle-script-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panel = document.getElementById(`script-${btn.dataset.qid}`);
+          const isShown = panel.classList.toggle("show");
+          btn.textContent = isShown ? "Hide Script" : "Show Script";
+        });
+      });
+    }
+
+    function getAnsweredCount() {
+      let count = 0;
+      QUESTIONS.forEach((q) => {
+        if (document.querySelector(`input[name="${q.id}"]:checked`)) {
+          count++;
+        }
+      });
+      return count;
+    }
+
+    function updateProgress() {
+      const answered = getAnsweredCount();
+      const total = QUESTIONS.length;
+      const pct = Math.round((answered / total) * 100);
+      progressText.textContent = `Answered: ${answered} / ${total} questions`;
+      progressPercent.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function estimateSectionLevel(sectionId, correctCount, totalCount) {
+      const ratio = correctCount / totalCount;
+      if (ratio <= 0.2) return "A1";
+      if (ratio <= 0.4) return "A2";
+      if (ratio <= 0.6) return "B1";
+      if (ratio <= 0.78) return "B2";
+      if (ratio < 1.0) return "C1";
+      return "C2";
+    }
+
+    function calculateOverallCefr(totalCorrect, maxScore) {
+      // Weighted point score based on question level difficulty
+      const weights = { A1: 1, A2: 2, B1: 3, B2: 4, "C1/C2": 5.5, C1: 5, C2: 6 };
+      let earnedPoints = 0;
+      let maxPoints = 0;
+
+      const details = QUESTIONS.map((q) => {
+        const w = weights[q.level] || 2;
+        maxPoints += w;
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        const selected = checked ? Number(checked.value) : null;
+        const isCorrect = selected === q.answer;
+        if (isCorrect) earnedPoints += w;
+        return { ...q, selected, isCorrect };
+      });
+
+      const pct = earnedPoints / maxPoints;
+      let overallLevel = "A1";
+      if (pct >= 0.88) overallLevel = "C2";
+      else if (pct >= 0.72) overallLevel = "C1";
+      else if (pct >= 0.54) overallLevel = "B2";
+      else if (pct >= 0.36) overallLevel = "B1";
+      else if (pct >= 0.18) overallLevel = "A2";
+
+      return { overallLevel, totalCorrect, maxScore, earnedPoints, maxPoints, details };
+    }
+
+    function renderResults(result) {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const studentName = document.getElementById("student-name").value.trim() || "Student";
+      const testDate = document.getElementById("test-date").value || new Date().toISOString().slice(0, 10);
+      const profile = CEFR_PROFILES[result.overallLevel];
+
+      const sectionStats = SECTIONS.map((sec) => {
+        const items = result.details.filter((d) => d.section === sec.id);
+        const correct = items.filter((d) => d.isCorrect).length;
+        const est = estimateSectionLevel(sec.id, correct, items.length);
+        return { ...sec, correct, total: items.length, est };
+      });
+
+      const skillCardsHtml = sectionStats
+        .map(
+          (s) => `
+          <div class="skill-card">
+            <h4>${s.title.split(" (")[0]}</h4>
+            <div class="score-line">${s.correct} / ${s.total}</div>
+            <span class="est-level">Est. ${s.est}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      const reviewHtml = result.details
+        .map((d, i) => {
+          const userAnswerText = d.selected !== null ? d.options[d.selected] : "No answer selected";
+          const correctAnswerText = d.options[d.answer];
+          return `
+            <div class="review-item ${d.isCorrect ? "correct" : "incorrect"}">
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <strong>Q${i + 1} (${d.section.toUpperCase()} • ${d.level})</strong>
+                <span class="status-pill ${d.isCorrect ? "ok" : "no"}">${d.isCorrect ? "Correct" : "Incorrect"}</span>
+              </div>
+              <div style="margin:6px 0;">${d.prompt}</div>
+              <div><strong>Your answer:</strong> ${userAnswerText}</div>
+              ${!d.isCorrect ? `<div><strong>Correct answer:</strong> ${correctAnswerText}</div>` : ""}
+              <div style="color:var(--muted); margin-top:4px; font-size:0.86rem;">${d.explanation}</div>
+            </div>
+          `;
+        })
+        .join("");
+
+      resultsSection.innerHTML = `
+        <div class="card">
+          <div class="level-banner">
+            <div>
+              <div style="font-size:0.86rem; color:var(--muted); font-weight:600;">
+                Report for <strong>${studentName}</strong> • Date: ${testDate}
+              </div>
+              <h2 style="margin:4px 0 6px; font-size:1.5rem;">${profile.title}</h2>
+              <p style="margin:0; max-width:620px;">${profile.summary}</p>
+            </div>
+            <div class="cefr-badge">
+              ${result.overallLevel}
+              <span>${result.totalCorrect}/${result.maxScore} Correct</span>
+            </div>
+          </div>
+
+          <div class="skill-grid">${skillCardsHtml}</div>
+
+          <div class="explanation-box">
+            <h3>What This Level Means (Mapped to the CEFR Assessment Grid)</h3>
+            <ul class="descriptor-list">
+              <li><strong>Listening:</strong> ${profile.listening}</li>
+              <li><strong>Reading:</strong> ${profile.reading}</li>
+              <li><strong>Speaking &amp; Writing (Grid Benchmark):</strong> ${profile.speakingWriting}</li>
+              <li><strong>Recommended Next Focus:</strong> ${profile.nextSteps}</li>
+            </ul>
+          </div>
+
+          <div class="actions-bar no-print" style="margin-bottom: 18px;">
+            <div>
+              <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF Report</button>
+              <button type="button" class="btn btn-secondary" id="retake-btn" style="margin-left:8px; padding:10px 14px;">
+                Retake Assessment
+              </button>
+            </div>
+          </div>
+
+          <h3 style="margin: 0 0 12px;">Question-by-Question Breakdown</h3>
+          ${reviewHtml}
+        </div>
+      `;
+
+      resultsSection.style.display = "block";
+      resultsSection.scrollIntoView({ behavior: "smooth" });
+
+      document.getElementById("retake-btn").addEventListener("click", () => {
+        resetTest();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    function resetTest() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      testForm.reset();
+      document.querySelectorAll(".question-box").forEach((b) => b.classList.remove("unanswered"));
+      validationMsg.textContent = "";
+      resultsSection.style.display = "none";
+      resultsSection.innerHTML = "";
+      updateProgress();
+    }
+
+    testForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let firstUnanswered = null;
+
+      QUESTIONS.forEach((q) => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        const box = document.getElementById(`box-${q.id}`);
+        if (!checked) {
+          box.classList.add("unanswered");
+          if (!firstUnanswered) firstUnanswered = box;
+        } else {
+          box.classList.remove("unanswered");
+        }
+      });
+
+      if (firstUnanswered) {
+        validationMsg.textContent = "Please answer all 23 questions before calculating your CEFR level.";
+        firstUnanswered.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const correctCount = QUESTIONS.reduce((acc, q) => {
+        const selected = Number(document.querySelector(`input[name="${q.id}"]:checked`).value);
+        return acc + (selected === q.answer ? 1 : 0);
+      }, 0);
+
+      const result = calculateOverallCefr(correctCount, QUESTIONS.length);
+      renderResults(result);
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", resetTest);
+
+    renderQuestions();
+  </script>
+</body>
+</html>
